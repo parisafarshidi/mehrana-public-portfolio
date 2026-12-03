@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  phone TEXT NOT NULL UNIQUE,
+  data_json TEXT NOT NULL DEFAULT '{}',
+  created_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS otp_challenges (
+  phone TEXT PRIMARY KEY,
+  salt TEXT NOT NULL,
+  code_hash TEXT NOT NULL,
+  expires_at BIGINT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  sent_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at BIGINT NOT NULL
+);

@@ -1,0 +1,8 @@
+ALTER TABLE users ADD COLUMN mother_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN baby_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN username TEXT;
+ALTER TABLE users ADD COLUMN password_hash TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username
+ON users(username)
+WHERE username IS NOT NULL;

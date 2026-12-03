@@ -1,0 +1,1 @@
+ALTER TABLE users ADD COLUMN baby_birth TEXT NOT NULL DEFAULT '';
